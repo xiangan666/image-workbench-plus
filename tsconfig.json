@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "lib": ["ES2020"],
+    "rootDir": "src",
+    "outDir": "dist/.compiled",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "removeComments": false,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*.ts", "types/v201/index.d.ts", "types/v201/quickjs-runtime.d.ts"],
+  "exclude": ["dist", "node_modules"]
+}

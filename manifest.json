@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "api_version": "2.0.1",
+  "toolpkg_id": "com.xiangan.image_workbench_plus",
+  "version": "0.3.1",
+  "author": ["相安 <3199912548@qq.com>"],
+  "main": "dist/main.js",
+  "display_name": { "zh": "图像工坊", "en": "Image Workbench Plus" },
+  "description": { "zh": "搜索上游模型、保存默认配置，用预设创作图片与视频，并管理生成图库。", "en": "Discover upstream models, save defaults, generate images and videos, and curate a gallery." },
+  "logo": "studio_logo",
+  "enabled_by_default": false,
+  "subpackages": [{ "id": "image_workbench_plus", "entry": "dist/tools.js", "enabled_by_default": false }],
+  "resources": [{ "key": "studio_logo", "path": "resources/logo.png", "mime": "image/png" }]
+}

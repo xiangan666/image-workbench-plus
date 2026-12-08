@@ -1,0 +1,271 @@
+{
+  "name": "image_workbench_plus",
+  "display_name": {
+    "zh": "图像工坊",
+    "en": "Image Workbench Plus"
+  },
+  "description": "保存默认模型的生图工作台：获取上游模型、生成图片及视频，自动归档。",
+  "category": "Draw",
+  "author": [
+    "相安 <3199912548@qq.com>"
+  ],
+  "tools": [
+    {
+      "name": "get_settings",
+      "description": "读取持久化默认模型、默认图片尺寸和各服务商配置状态，不返回密钥或提示词。",
+      "parameters": []
+    },
+    {
+      "name": "fetch_models",
+      "description": "一次请求获取所选服务商上游模型目录，不生图、不花费生成额度；目录列出不代表可生图。",
+      "parameters": [
+        {
+          "name": "provider",
+          "description": "服务商 ID：openai、qwen、zhipu、xai、minimax、nanobanana；省略时使用工作台默认值。",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "set_default",
+      "description": "仅在用户要求更改默认模型时，保存未来聊天和图像工坊共用的模型。",
+      "parameters": [
+        {
+          "name": "kind",
+          "description": "image（默认）或 video。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "provider",
+          "description": "服务商 ID：openai、qwen、zhipu、xai、minimax、nanobanana；省略时使用工作台默认值。",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "model",
+          "description": "准确的上游 API 模型 ID；省略时读取持久化默认值。",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "set_default_size",
+      "description": "仅在用户明确要求保存或清除默认图片尺寸时调用。按服务商和模型保存，不改变默认模型，不发送网络请求。",
+      "parameters": [
+        {
+          "name": "provider",
+          "description": "服务商 ID，例如 openai。",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "model",
+          "description": "要配置默认尺寸的准确 API 模型 ID。",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "size",
+          "description": "像素尺寸，例如 1536x1024；auto 清除该模型已保存的默认尺寸。",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "preview_request",
+      "description": "离线预览实际模型、解析后的图片尺寸、生成与目录地址，不发送网络请求。",
+      "parameters": [
+        {
+          "name": "kind",
+          "description": "image（默认）或 video。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "provider",
+          "description": "服务商 ID：openai、qwen、zhipu、xai、minimax、nanobanana；省略时使用工作台默认值。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "model",
+          "description": "准确的上游 API 模型 ID；省略时读取持久化默认值。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "prompt",
+          "description": "画面描述。",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "size",
+          "description": "像素尺寸，例如 1536x1024；省略时用当前服务商与模型的保存值，auto 仅本次跳过默认尺寸。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "可选画面比例，例如 16:9，仅适用于支持该参数的服务商；与具体像素尺寸二选一。",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "generate_image",
+      "description": "生成图片并归档到图像工坊。通常只传 prompt，会使用已保存的模型及其默认尺寸；显式指定的本次尺寸优先。返回展示引用与文件。",
+      "parameters": [
+        {
+          "name": "provider",
+          "description": "服务商 ID：openai、qwen、zhipu、xai、minimax、nanobanana；省略时使用工作台默认值。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "model",
+          "description": "准确的上游 API 模型 ID；省略时读取持久化默认值。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "prompt",
+          "description": "画面描述。",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "file_name",
+          "description": "可选的文件名前缀，不要使用路径。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "description": "像素尺寸，例如 1536x1024；省略时用当前服务商与模型的保存值，auto 仅本次跳过默认尺寸。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "画面比例，例如 16:9。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resolution",
+          "description": "分辨率；Nano Banana 支持 1K/2K/4K，xAI 视频支持 480p/720p。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "count",
+          "description": "通义千问 1–4，MiniMax 1–9。",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "negative_prompt",
+          "description": "通义千问的负面提示词。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "optimize_prompt",
+          "description": "通义千问或 MiniMax 提示词优化。",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "watermark",
+          "description": "通义千问或 MiniMax 水印。",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "seed",
+          "description": "MiniMax 随机种子。",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "reference_images",
+          "description": "MiniMax / Nano Banana 参考图 URL 或 VFS 路径数组。",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "allow_reference_upload",
+          "description": "仅在用户确认将本地参考图上传到 Beeimg 后填 true。",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "generate_video",
+      "description": "通过 xAI 生成或编辑视频并归档。返回文件与展示引用。",
+      "parameters": [
+        {
+          "name": "provider",
+          "description": "当前为 xai。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "model",
+          "description": "准确的上游 API 模型 ID；省略时读取持久化默认值。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "prompt",
+          "description": "画面描述。",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "file_name",
+          "description": "可选的文件名前缀，不要使用路径。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "画面比例，例如 16:9。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resolution",
+          "description": "分辨率；Nano Banana 支持 1K/2K/4K，xAI 视频支持 480p/720p。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "duration",
+          "description": "视频时长 1–15 秒。",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "reference_image",
+          "description": "参考图 URL 或本地 VFS 路径。",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "reference_video",
+          "description": "参考视频 URL；编辑时不要设置参考图、比例、时长或分辨率。",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

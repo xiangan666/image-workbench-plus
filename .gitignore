@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.build-tools/
+dist/
+artifacts/
+coverage/
+*.log
+.env*

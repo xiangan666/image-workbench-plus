@@ -1,0 +1,21 @@
+{
+  "name": "operit-image-workbench-plus",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Operit2 独立图像与视频生成插件",
+  "author": "相安 <3199912548@qq.com>",
+  "maintainers": [{"name": "相安", "email": "3199912548@qq.com"}],
+  "license": "UNLICENSED",
+  "engines": {"node": ">=20"},
+  "type": "commonjs",
+  "scripts": {
+    "check": "node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "test": "node scripts/build.mjs --test && node --test test/*.test.cjs",
+    "build": "npm run check && node scripts/build.mjs",
+    "verify": "python3 scripts/package.py --verify"
+  },
+  "devDependencies": {
+    "@rollup/wasm-node": "4.54.0",
+    "typescript": "5.9.3"
+  }
+}
